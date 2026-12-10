@@ -1,0 +1,610 @@
+/* ==========================================================================
+   Epistula Design System · tokens.css · Base Penpot (OpenBoard Design System)
+   Fonte de verdade dos tokens, migrada a partir da fundação do Penpot
+   (zinc silencioso no claro, preto puro / neutral-950 no escuro, azul royal de marca).
+
+   Três níveis:
+     1. Primitivos  --palette-*   valores brutos do Penpot, sem intenção de uso. Só tokens.css os usa.
+     2. Semânticos  --color-*, --space-*, --font-*, ...   o significado. É o que componentes e telas usam.
+     3. De componente  --btn-*, --av-*, ...   ajuste de UM componente, declarado no próprio components.css,
+        só quando nenhum semântico serve. Não vira uma segunda paleta.
+
+   Use sempre o token semântico (--color-text-subtle), nunca o hex bruto nem --palette-*.
+   Domínios: cor (por tema) · tipografia · espaço · forma · elevação · layout e densidade · camadas ·
+   movimento · foco · opacidade · ícones · breakpoints.
+   Temas: claro, escuro (segue o sistema) e alto contraste (prefers-contrast: more).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ==========================================================================
+     Nível 1 · Primitivos (Penpot · OpenBoard Design System)
+     Valores brutos (hex6 / hex8 para medição de contraste ao vivo).
+     Componentes e telas NUNCA usam --palette-*; usam os semânticos abaixo.
+     ========================================================================== */
+  /* ---------- Paleta · base e sobreposições alfa ---------- */
+  --palette-white: #FFFFFF;
+  --palette-white-a03: #FFFFFF08;
+  --palette-white-a04: #FFFFFF0A;
+  --palette-white-a08: #FFFFFF14;
+  --palette-white-a11: #FFFFFF1C;
+  --palette-white-a16: #FFFFFF29;
+  --palette-white-a30: #FFFFFF4D;
+  --palette-white-a36: #FFFFFF5C;
+  --palette-white-a45: #FFFFFF73;
+  --palette-black: #000000;
+  --palette-black-a04: #0000000A;
+  --palette-black-a05: #0000000D;
+  --palette-black-a08: #00000014;
+  --palette-black-a14: #00000024;
+  --palette-black-a50: #00000080;
+  --palette-black-a65: #000000A6;
+  --palette-black-a90: #000000E6;
+
+  /* ---------- Paleta · zinc (escala neutra do tema claro no Penpot) ---------- */
+  --palette-zinc-25: #FCFCFC;
+  --palette-zinc-50: #FAFAFA;
+  --palette-zinc-100: #F4F4F5;
+  --palette-zinc-200: #E4E4E7;
+  --palette-zinc-250: #D9D9D9;
+  --palette-zinc-300: #D4D4D8;
+  --palette-zinc-350: #BFBFBF;
+  --palette-zinc-450: #86868E;
+  --palette-zinc-500: #71717B;
+  --palette-zinc-600: #52525C;
+  --palette-zinc-800: #27272A;
+  --palette-zinc-900: #18181B;
+  --palette-zinc-900-a04: #18181B0A;
+  --palette-zinc-900-a08: #18181B14;
+  --palette-zinc-900-a35: #18181B59;
+
+  /* ---------- Paleta · neutral (escala neutra do tema escuro no Penpot) ---------- */
+  --palette-neutral-100: #F5F5F5;
+  --palette-neutral-300: #D4D4D4;
+  --palette-neutral-400: #A1A1A1;
+  --palette-neutral-500: #737373;
+  --palette-neutral-925: #111111;
+  --palette-neutral-935: #0F0F0F;
+  --palette-neutral-950: #0A0A0A;
+
+  /* ---------- Paleta · sidebar escura (Penpot · Dark Sidebar Specials) ---------- */
+  --palette-sidebar-dark-fg: #F1F3F7;
+  --palette-sidebar-dark-fg-a08: #F1F3F714;
+  --palette-sidebar-dark-fg-a11: #F1F3F71C;
+  --palette-sidebar-dark-muted: #A3A3A3;
+  --palette-sidebar-dark-icon: #8B8B8B;
+
+  /* ---------- Paleta · marca e azul (Penpot · Brand & Blue) ---------- */
+  --palette-brand-light: #1B4ED8;
+  --palette-brand-light-pressed: #1037A8;
+  --palette-brand-dark: #346BF1;
+  --palette-blue-50: #EFF4FF;
+  --palette-blue-100: #DBEAFE;
+  --palette-blue-125: #C6EDFB;
+  --palette-blue-250: #93C5FD;
+  --palette-blue-400: #51A2FF;
+  --palette-blue-500: #2B7FFF;
+  --palette-blue-700: #1447E6;
+  --palette-blue-850: #162A52;
+  --palette-blue-900: #0F1D3A;
+  --palette-blue-950: #070D19;
+
+  /* ---------- Paleta · verde-água ---------- */
+  --palette-teal-50: #E6F7FA;
+  --palette-teal-100: #D6EEF2;
+  --palette-teal-700: #155E75;
+  --palette-teal-850: #0F3542;
+  --palette-teal-950: #051114;
+
+  /* ---------- Paleta · esmeralda (Penpot · Success) ---------- */
+  --palette-emerald-50: #ECFDF5;
+  --palette-emerald-100: #D1FAE5;
+  --palette-emerald-400: #00D492;
+  --palette-emerald-500: #00BC7D;
+  --palette-emerald-700: #007A55;
+  --palette-emerald-850: #0A3828;
+  --palette-emerald-900: #08291E;
+  --palette-emerald-950: #05140F;
+
+  /* ---------- Paleta · âmbar e laranja (Penpot · Warning) ---------- */
+  --palette-amber-50: #FFFBEB;
+  --palette-amber-400: #FFB900;
+  --palette-amber-500: #FE9A00;
+  --palette-amber-700: #B44800;
+  --palette-amber-900: #2C1B05;
+  --palette-amber-950: #140D04;
+  --palette-orange-50: #FFF4EC;
+  --palette-orange-100: #EFE9DF;
+  --palette-orange-110: #F8E6D6;
+  --palette-orange-200: #FED7AA;
+  --palette-orange-850: #4A250A;
+  --palette-orange-950: #140B05;
+
+  /* ---------- Paleta · vermelho (Penpot · Error / Destructive) ---------- */
+  --palette-red-50: #FEF2F2;
+  --palette-red-400: #FF6467;
+  --palette-red-500: #FB2C36;
+  --palette-red-700: #C10007;
+  --palette-red-800: #991B1B;
+  --palette-red-900: #2E0E11;
+
+  /* ---------- Paleta · roxo (discovery e etiquetas) ---------- */
+  --palette-purple-50: #F5F3FF;
+  --palette-purple-100: #E6E1F7;
+  --palette-purple-200: #DDD6FE;
+  --palette-purple-300: #C4B5FD;
+  --palette-purple-500: #7C3AED;
+  --palette-purple-700: #5B21B6;
+  --palette-purple-850: #2E1D59;
+  --palette-purple-900: #1E1538;
+  --palette-purple-950: #0D0917;
+
+  /* ---------- Paleta · magenta (etiquetas e canvas) ---------- */
+  --palette-magenta-50: #FDF2F8;
+  --palette-magenta-100: #F5DFEE;
+  --palette-magenta-200: #FBCFE8;
+  --palette-magenta-700: #9D174D;
+  --palette-magenta-850: #4C1732;
+  --palette-magenta-950: #140810;
+
+  /* ==========================================================================
+     Nível 2 · Semânticos · tema claro (Penpot semantic/light)
+     ========================================================================== */
+  /* ---------- Cor · texto ---------- */
+  --color-text: var(--palette-zinc-900);
+  --color-text-subtle: var(--palette-zinc-600);
+  --color-text-subtlest: var(--palette-zinc-500);
+  --color-text-disabled: var(--palette-zinc-900-a35);
+  --color-text-inverse: var(--palette-white);
+  --color-text-brand: var(--palette-brand-light);
+  --color-text-selected: var(--palette-brand-light);
+  --color-text-danger: var(--palette-red-700);
+  --color-text-warning: var(--palette-amber-700);
+  --color-text-warning-inverse: var(--palette-zinc-900);
+  --color-text-success: var(--palette-emerald-700);
+  --color-text-information: var(--palette-blue-700);
+  --color-text-discovery: var(--palette-purple-700);
+  --color-link: var(--palette-brand-light);
+  --color-link-pressed: var(--palette-blue-700);
+
+  /* ---------- Cor · superfícies (elevação) ---------- */
+  --color-surface: var(--palette-white);
+  --color-surface-sunken: var(--palette-zinc-50);
+  --color-surface-raised: var(--palette-zinc-25);
+  --color-surface-overlay: var(--palette-white);
+  --color-blanket: var(--palette-black-a65);
+  /* Fundo de papel para conteúdo de terceiros (corpo HTML de e-mail): claro nos dois temas. */
+  --color-surface-paper: var(--palette-white);
+  /* Fundo da janela atrás dos blocos (Penpot color.background / quiet zinc). */
+  --color-canvas: var(--palette-zinc-100);
+  /* Barra de rolagem (Penpot color.scrollbar.*) */
+  --color-scrollbar-thumb: var(--palette-zinc-250);
+  --color-scrollbar-thumb-hovered: var(--palette-zinc-350);
+  /* Paleta do fundo: escolhida em Configurações → Aparência, grava --app-background */
+  --color-canvas-blue: var(--palette-blue-100);
+  --color-canvas-teal: var(--palette-teal-100);
+  --color-canvas-green: var(--palette-emerald-100);
+  --color-canvas-purple: var(--palette-purple-100);
+  --color-canvas-magenta: var(--palette-magenta-100);
+  --color-canvas-orange: var(--palette-orange-110);
+  --color-canvas-sand: var(--palette-orange-100);
+
+  /* ---------- Cor · sidebar chrome (Penpot color.sidebar.*) ---------- */
+  --color-sidebar-bg: var(--palette-zinc-50);
+  --color-sidebar-fg: var(--palette-zinc-900);
+  --color-sidebar-muted: var(--palette-zinc-500);
+  --color-sidebar-icon: var(--palette-zinc-450);
+  --color-sidebar-row-hover: var(--palette-zinc-100);
+  --color-sidebar-row-active: var(--palette-white);
+  --color-sidebar-border: var(--palette-zinc-200);
+
+  /* ---------- Cor · fundos de componente ---------- */
+  --color-bg-input: var(--palette-zinc-25);
+  --color-bg-input-hovered: var(--palette-white);
+  --color-bg-neutral: var(--palette-zinc-100);
+  --color-bg-neutral-hovered: var(--palette-zinc-200);
+  --color-bg-neutral-pressed: var(--palette-zinc-300);
+  --color-bg-neutral-subtle-hovered: var(--palette-zinc-900-a04);
+  --color-bg-neutral-subtle-pressed: var(--palette-zinc-900-a08);
+  --color-bg-neutral-bold: var(--palette-zinc-800);
+  --color-bg-disabled: var(--palette-zinc-900-a04);
+  --color-bg-selected: var(--palette-blue-50);
+  --color-bg-selected-hovered: var(--palette-blue-100);
+  --color-bg-brand-bold: var(--palette-brand-light);
+  --color-bg-brand-bold-hovered: var(--palette-blue-700);
+  --color-bg-brand-bold-pressed: var(--palette-brand-light-pressed);
+  --color-bg-danger: var(--palette-red-50);
+  --color-bg-danger-bold: var(--palette-red-700);
+  --color-bg-danger-bold-hovered: var(--palette-red-800);
+  --color-bg-warning: var(--palette-amber-50);
+  --color-bg-warning-bold: var(--palette-amber-500);
+  --color-bg-warning-bold-hovered: var(--palette-amber-400);
+  --color-bg-success: var(--palette-emerald-50);
+  --color-bg-success-bold: var(--palette-emerald-700);
+  --color-bg-information: var(--palette-blue-50);
+  --color-bg-information-bold: var(--palette-brand-light);
+  --color-bg-discovery: var(--palette-purple-50);
+  --color-bg-discovery-bold: var(--palette-purple-700);
+
+  /* ---------- Cor · bordas (Penpot hairlines + contraste AA em campos) ---------- */
+  --color-border: var(--palette-zinc-200);
+  --color-border-bold: var(--palette-zinc-450);
+  --color-border-input: var(--palette-zinc-450);
+  --color-border-focused: var(--palette-brand-light);
+  --color-border-selected: var(--palette-brand-light);
+  --color-border-danger: var(--palette-red-500);
+  --color-border-warning: var(--palette-amber-500);
+  --color-border-success: var(--palette-emerald-500);
+
+  /* ---------- Cor · ícones ---------- */
+  --color-icon: var(--palette-zinc-600);
+  --color-icon-subtle: var(--palette-zinc-500);
+  --color-icon-brand: var(--palette-brand-light);
+  --color-icon-danger: var(--palette-red-700);
+  --color-icon-warning: var(--palette-amber-700);
+  --color-icon-success: var(--palette-emerald-700);
+  --color-icon-discovery: var(--palette-purple-500);
+  --color-icon-starred: var(--palette-amber-700);
+
+  /* ---------- Cor · etiquetas de e-mail (pares fundo/texto) ---------- */
+  --color-label-blue-bg: var(--palette-blue-50);       --color-label-blue-text: var(--palette-blue-700);
+  --color-label-teal-bg: var(--palette-teal-50);       --color-label-teal-text: var(--palette-teal-700);
+  --color-label-green-bg: var(--palette-emerald-50);   --color-label-green-text: var(--palette-emerald-700);
+  --color-label-purple-bg: var(--palette-purple-50);   --color-label-purple-text: var(--palette-purple-700);
+  --color-label-magenta-bg: var(--palette-magenta-50); --color-label-magenta-text: var(--palette-magenta-700);
+  --color-label-orange-bg: var(--palette-orange-50);   --color-label-orange-text: var(--palette-amber-700);
+
+  /* ---------- Elevação · sombras (Penpot shadow.card, shadow.dialog, shadow.control.*) ---------- */
+  --shadow-raised: 0 1px 2px var(--palette-black-a05), 0 3px 8px var(--palette-black-a04);
+  --shadow-overlay: 0 0 0 1px var(--palette-zinc-200), 0 12px 32px var(--palette-black-a14);
+  --shadow-control-highlight: inset 0 1px 0 var(--palette-white-a16);
+  --shadow-control-pressed: inset 0 1px 0 var(--palette-black-a08);
+
+  /* ---------- Tipografia · famílias (Penpot core: Inter + JetBrains Mono) ---------- */
+  --font-family-body: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-heading: var(--font-family-body);
+  --font-family-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* ---------- Tipografia · pesos ---------- */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ---------- Tipografia · escala (alinhada ao Penpot core) ---------- */
+  --font-size-hero: 2rem;          --line-height-hero: 2.25rem;        --letter-spacing-hero: -0.025em;
+  --font-size-page-title: 1.5rem;  --line-height-page-title: 2rem;     --letter-spacing-page-title: -0.015em;
+  --font-size-section: 1.25rem;    --line-height-section: 1.75rem;     --letter-spacing-section: -0.01em;
+  --font-size-card: 1rem;          --line-height-card: 1.5rem;         --letter-spacing-card: -0.005em;
+  --font-size-body-large: 1rem;    --line-height-body-large: 1.5rem;
+  --font-size-body: 0.875rem;      --line-height-body: 1.25rem;
+  --font-size-body-small: 0.75rem; --line-height-body-small: 1rem;
+  --font-size-label: 0.6875rem;    --line-height-label: 1rem;          --letter-spacing-label: 0.05em;
+  --font-size-code: 0.8125rem;     --line-height-code: 1.25rem;
+
+  /* ---------- Tipografia · atalhos (shorthand `font`) ---------- */
+  --font-hero: var(--font-weight-bold) var(--font-size-hero)/var(--line-height-hero) var(--font-family-heading);
+  --font-page-title: var(--font-weight-semibold) var(--font-size-page-title)/var(--line-height-page-title) var(--font-family-heading);
+  --font-section: var(--font-weight-semibold) var(--font-size-section)/var(--line-height-section) var(--font-family-heading);
+  --font-card: var(--font-weight-semibold) var(--font-size-card)/var(--line-height-card) var(--font-family-heading);
+  --font-body-large: var(--font-weight-regular) var(--font-size-body-large)/var(--line-height-body-large) var(--font-family-body);
+  --font-body: var(--font-weight-regular) var(--font-size-body)/var(--line-height-body) var(--font-family-body);
+  --font-body-small: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-body);
+  --font-label: var(--font-weight-semibold) var(--font-size-label)/var(--line-height-label) var(--font-family-body);
+  --font-code: var(--font-weight-regular) var(--font-size-code)/var(--line-height-code) var(--font-family-code);
+
+  /* ---------- Espaçamento (base 4/8, compatível com Penpot spacing.*) ---------- */
+  --space-0: 0;
+  --space-025: 0.125rem;  /* 2px  */
+  --space-050: 0.25rem;   /* 4px  · spacing.1 */
+  --space-075: 0.375rem;  /* 6px  · spacing.1-5 */
+  --space-100: 0.5rem;    /* 8px  · spacing.2 */
+  --space-150: 0.75rem;   /* 12px · spacing.3 */
+  --space-200: 1rem;      /* 16px · spacing.4 */
+  --space-250: 1.25rem;   /* 20px · spacing.5 */
+  --space-300: 1.5rem;    /* 24px · spacing.6 */
+  --space-400: 2rem;      /* 32px · spacing.8 */
+  --space-500: 2.5rem;    /* 40px · spacing.10 */
+  --space-600: 3rem;      /* 48px · spacing.12 */
+  --space-800: 4rem;      /* 64px */
+  --space-1000: 5rem;     /* 80px */
+
+  /* ---------- Forma (Penpot radius.*) ---------- */
+  --radius-xsmall: 2px;     /* radius.xs · checkbox, keycap */
+  --radius-small: 4px;      /* radius.sm · botões, inputs, itens da sidebar, filtros */
+  --radius-medium: 6px;     /* radius.md · menus, toasts, cartões de anexo */
+  --radius-large: 8px;      /* radius.lg / radius.base · blocos do layout, cartões */
+  --radius-xlarge: 12px;    /* radius.xl · modais e folhas elevadas */
+  --radius-scrollbar: 3px;  /* radius.scrollbar */
+  --radius-round: 999px;    /* radius.full · avatares, badges */
+  --border-width: 1px;      /* border.width.hairline */
+  --border-width-focused: 2px; /* border.width.focus */
+
+  /* ---------- Layout do cliente (alinhado ao Penpot sizing.workspace.*) ---------- */
+  --layout-header-height: 3rem;        /* 48px · barra global compacta */
+  --layout-sidebar-width: 14.25rem;    /* 228px · largura da Project Sidebar do Penpot */
+  --layout-sidebar-collapsed: 4rem;    /* 64px  */
+  --layout-list-width: 25rem;          /* 400px */
+  --layout-reading-measure: 42rem;     /* 672px ≈ 70 caracteres em Body Large */
+  --layout-compose-width: 35rem;       /* 560px */
+  --layout-modal-small: 25rem;         /* 400px */
+  --layout-modal-medium: 37.5rem;      /* 600px */
+  --layout-form-column: 15rem;         /* 240px: largura mínima de cada coluna de formulário */
+
+  /* ---------- Densidade (linhas e controles · Penpot titlebar-control = 28px) ---------- */
+  --row-height-compact: 2.25rem;       /* 36px · 1 linha */
+  --row-height-default: 4.75rem;       /* 76px · 3 linhas */
+  --control-height: 2rem;              /* 32px · botões de formulário/modal */
+  --control-height-toolbar: 1.75rem;   /* 28px · controles de barra global, comandos e sidebar (Penpot) */
+  --control-height-compact: 1.5rem;    /* 24px */
+  --input-height: 2.25rem;             /* 36px */
+  --scrollbar-width: 6px;              /* Penpot sizing.scrollbar.width */
+  --blur-backdrop: 4px;                /* Penpot blur.backdrop */
+
+  /* ---------- Camadas (z-index) ---------- */
+  --z-card: 100;
+  --z-navigation: 200;
+  --z-dialog: 300;
+  --z-layer: 400;
+  --z-blanket: 500;
+  --z-modal: 510;
+  --z-flag: 600;
+  --z-tooltip: 800;
+
+  /* ---------- Movimento ---------- */
+  --duration-fast: 100ms;
+  --duration-medium: 200ms;
+  --duration-slow: 350ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---------- Foco ---------- */
+  --focus-ring-width: var(--border-width-focused);
+  --focus-ring-color: var(--color-border-focused);
+  --focus-ring-offset: 2px;
+  --focus-ring-offset-inset: -2px;
+
+  /* ---------- Opacidade ---------- */
+  --opacity-disabled: 0.45;
+  --opacity-muted: 0.55;
+  --opacity-busy: 0.6;
+  --opacity-soft: 0.8;
+  --opacity-glow: 0.22;
+
+  /* ---------- Ícones (Penpot border.width.icon-lucide = 1.75) ---------- */
+  --icon-stroke-width: 1.75;
+  --icon-size-sm: 12px;
+  --icon-size: 16px;
+  --icon-size-lg: 20px;
+  --icon-size-xl: 24px;
+
+  /* ---------- Breakpoints ---------- */
+  --breakpoint-compact: 960px;
+  --breakpoint-commands: 1280px;
+}
+
+/* ---------- Tema escuro: Penpot semantic/dark (preto puro + neutral-925) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-text: var(--palette-neutral-100);
+    --color-text-subtle: var(--palette-neutral-300);
+    --color-text-subtlest: var(--palette-neutral-400);
+    --color-text-disabled: var(--palette-white-a30);
+    --color-text-inverse: var(--palette-white);
+    --color-text-brand: var(--palette-blue-400);
+    --color-text-selected: var(--palette-blue-250);
+    --color-text-danger: var(--palette-red-400);
+    --color-text-warning: var(--palette-amber-400);
+    --color-text-warning-inverse: var(--palette-zinc-900);
+    --color-text-success: var(--palette-emerald-400);
+    --color-text-information: var(--palette-blue-400);
+    --color-text-discovery: var(--palette-purple-300);
+    --color-link: var(--palette-blue-400);
+    --color-link-pressed: var(--palette-blue-250);
+    --color-surface: var(--palette-neutral-925);
+    --color-surface-sunken: var(--palette-neutral-950);
+    --color-surface-raised: var(--palette-neutral-925);
+    --color-surface-overlay: var(--palette-neutral-925);
+    --color-canvas: var(--palette-black);
+    --color-scrollbar-thumb: var(--palette-white-a36);
+    --color-scrollbar-thumb-hovered: var(--palette-white-a45);
+    --color-canvas-blue: var(--palette-blue-950);
+    --color-canvas-teal: var(--palette-teal-950);
+    --color-canvas-green: var(--palette-emerald-950);
+    --color-canvas-purple: var(--palette-purple-950);
+    --color-canvas-magenta: var(--palette-magenta-950);
+    --color-canvas-orange: var(--palette-orange-950);
+    --color-canvas-sand: var(--palette-amber-950);
+    --color-blanket: var(--palette-black-a65);
+    --color-sidebar-bg: var(--palette-neutral-950);
+    --color-sidebar-fg: var(--palette-sidebar-dark-fg);
+    --color-sidebar-muted: var(--palette-sidebar-dark-muted);
+    --color-sidebar-icon: var(--palette-sidebar-dark-icon);
+    --color-sidebar-row-hover: var(--palette-sidebar-dark-fg-a08);
+    --color-sidebar-row-active: var(--palette-sidebar-dark-fg-a11);
+    --color-sidebar-border: var(--palette-white-a08);
+    --color-bg-input: var(--palette-neutral-935);
+    --color-bg-input-hovered: var(--palette-neutral-925);
+    --color-bg-neutral: var(--palette-white-a04);
+    --color-bg-neutral-hovered: var(--palette-white-a08);
+    --color-bg-neutral-pressed: var(--palette-white-a16);
+    --color-bg-neutral-subtle-hovered: var(--palette-white-a04);
+    --color-bg-neutral-subtle-pressed: var(--palette-white-a08);
+    --color-bg-neutral-bold: var(--palette-zinc-800);
+    --color-bg-disabled: var(--palette-white-a03);
+    --color-bg-selected: var(--palette-blue-900);
+    --color-bg-selected-hovered: var(--palette-blue-850);
+    --color-bg-brand-bold: var(--palette-brand-dark);
+    --color-bg-brand-bold-hovered: var(--palette-blue-500);
+    --color-bg-brand-bold-pressed: var(--palette-blue-700);
+    --color-bg-danger: var(--palette-red-900);
+    --color-bg-danger-bold: var(--palette-red-700);
+    --color-bg-danger-bold-hovered: var(--palette-red-800);
+    --color-bg-warning: var(--palette-amber-900);
+    --color-bg-warning-bold: var(--palette-amber-400);
+    --color-bg-warning-bold-hovered: var(--palette-amber-500);
+    --color-bg-success: var(--palette-emerald-900);
+    --color-bg-success-bold: var(--palette-emerald-700);
+    --color-bg-information: var(--palette-blue-900);
+    --color-bg-information-bold: var(--palette-brand-dark);
+    --color-bg-discovery: var(--palette-purple-900);
+    --color-bg-discovery-bold: var(--palette-purple-700);
+    --color-border: var(--palette-white-a08);
+    --color-border-bold: var(--palette-neutral-500);
+    --color-border-input: var(--palette-neutral-500);
+    --color-border-focused: var(--palette-brand-dark);
+    --color-border-selected: var(--palette-brand-dark);
+    --color-border-danger: var(--palette-red-400);
+    --color-border-warning: var(--palette-amber-400);
+    --color-border-success: var(--palette-emerald-400);
+    --color-icon: var(--palette-neutral-300);
+    --color-icon-subtle: var(--palette-neutral-400);
+    --color-icon-brand: var(--palette-blue-400);
+    --color-icon-danger: var(--palette-red-400);
+    --color-icon-warning: var(--palette-amber-400);
+    --color-icon-success: var(--palette-emerald-400);
+    --color-icon-discovery: var(--palette-purple-300);
+    --color-icon-starred: var(--palette-amber-400);
+    --color-label-blue-bg: var(--palette-blue-900);       --color-label-blue-text: var(--palette-blue-100);
+    --color-label-teal-bg: var(--palette-teal-850);       --color-label-teal-text: var(--palette-blue-125);
+    --color-label-green-bg: var(--palette-emerald-850);   --color-label-green-text: var(--palette-emerald-100);
+    --color-label-purple-bg: var(--palette-purple-850);   --color-label-purple-text: var(--palette-purple-200);
+    --color-label-magenta-bg: var(--palette-magenta-850); --color-label-magenta-text: var(--palette-magenta-200);
+    --color-label-orange-bg: var(--palette-orange-850);   --color-label-orange-text: var(--palette-orange-200);
+    --shadow-raised: 0 0 0 1px var(--palette-white-a08), 0 2px 8px var(--palette-black-a50);
+    --shadow-overlay: inset 0 1px 0 var(--palette-white-a04), 0 0 0 1px var(--palette-white-a11), 0 24px 72px var(--palette-black-a90);
+  }
+}
+
+/* ---------- Tema escuro forçado (mesmos valores do bloco acima) ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-text: var(--palette-neutral-100);
+  --color-text-subtle: var(--palette-neutral-300);
+  --color-text-subtlest: var(--palette-neutral-400);
+  --color-text-disabled: var(--palette-white-a30);
+  --color-text-inverse: var(--palette-white);
+  --color-text-brand: var(--palette-blue-400);
+  --color-text-selected: var(--palette-blue-250);
+  --color-text-danger: var(--palette-red-400);
+  --color-text-warning: var(--palette-amber-400);
+  --color-text-warning-inverse: var(--palette-zinc-900);
+  --color-text-success: var(--palette-emerald-400);
+  --color-text-information: var(--palette-blue-400);
+  --color-text-discovery: var(--palette-purple-300);
+  --color-link: var(--palette-blue-400);
+  --color-link-pressed: var(--palette-blue-250);
+  --color-surface: var(--palette-neutral-925);
+  --color-surface-sunken: var(--palette-neutral-950);
+  --color-surface-raised: var(--palette-neutral-925);
+  --color-surface-overlay: var(--palette-neutral-925);
+  --color-canvas: var(--palette-black);
+  --color-scrollbar-thumb: var(--palette-white-a36);
+  --color-scrollbar-thumb-hovered: var(--palette-white-a45);
+  --color-canvas-blue: var(--palette-blue-950);
+  --color-canvas-teal: var(--palette-teal-950);
+  --color-canvas-green: var(--palette-emerald-950);
+  --color-canvas-purple: var(--palette-purple-950);
+  --color-canvas-magenta: var(--palette-magenta-950);
+  --color-canvas-orange: var(--palette-orange-950);
+  --color-canvas-sand: var(--palette-amber-950);
+  --color-blanket: var(--palette-black-a65);
+  --color-sidebar-bg: var(--palette-neutral-950);
+  --color-sidebar-fg: var(--palette-sidebar-dark-fg);
+  --color-sidebar-muted: var(--palette-sidebar-dark-muted);
+  --color-sidebar-icon: var(--palette-sidebar-dark-icon);
+  --color-sidebar-row-hover: var(--palette-sidebar-dark-fg-a08);
+  --color-sidebar-row-active: var(--palette-sidebar-dark-fg-a11);
+  --color-sidebar-border: var(--palette-white-a08);
+  --color-bg-input: var(--palette-neutral-935);
+  --color-bg-input-hovered: var(--palette-neutral-925);
+  --color-bg-neutral: var(--palette-white-a04);
+  --color-bg-neutral-hovered: var(--palette-white-a08);
+  --color-bg-neutral-pressed: var(--palette-white-a16);
+  --color-bg-neutral-subtle-hovered: var(--palette-white-a04);
+  --color-bg-neutral-subtle-pressed: var(--palette-white-a08);
+  --color-bg-neutral-bold: var(--palette-zinc-800);
+  --color-bg-disabled: var(--palette-white-a03);
+  --color-bg-selected: var(--palette-blue-900);
+  --color-bg-selected-hovered: var(--palette-blue-850);
+  --color-bg-brand-bold: var(--palette-brand-dark);
+  --color-bg-brand-bold-hovered: var(--palette-blue-500);
+  --color-bg-brand-bold-pressed: var(--palette-blue-700);
+  --color-bg-danger: var(--palette-red-900);
+  --color-bg-danger-bold: var(--palette-red-700);
+  --color-bg-danger-bold-hovered: var(--palette-red-800);
+  --color-bg-warning: var(--palette-amber-900);
+  --color-bg-warning-bold: var(--palette-amber-400);
+  --color-bg-warning-bold-hovered: var(--palette-amber-500);
+  --color-bg-success: var(--palette-emerald-900);
+  --color-bg-success-bold: var(--palette-emerald-700);
+  --color-bg-information: var(--palette-blue-900);
+  --color-bg-information-bold: var(--palette-brand-dark);
+  --color-bg-discovery: var(--palette-purple-900);
+  --color-bg-discovery-bold: var(--palette-purple-700);
+  --color-border: var(--palette-white-a08);
+  --color-border-bold: var(--palette-neutral-500);
+  --color-border-input: var(--palette-neutral-500);
+  --color-border-focused: var(--palette-brand-dark);
+  --color-border-selected: var(--palette-brand-dark);
+  --color-border-danger: var(--palette-red-400);
+  --color-border-warning: var(--palette-amber-400);
+  --color-border-success: var(--palette-emerald-400);
+  --color-icon: var(--palette-neutral-300);
+  --color-icon-subtle: var(--palette-neutral-400);
+  --color-icon-brand: var(--palette-blue-400);
+  --color-icon-danger: var(--palette-red-400);
+  --color-icon-warning: var(--palette-amber-400);
+  --color-icon-success: var(--palette-emerald-400);
+  --color-icon-discovery: var(--palette-purple-300);
+  --color-icon-starred: var(--palette-amber-400);
+  --color-label-blue-bg: var(--palette-blue-900);       --color-label-blue-text: var(--palette-blue-100);
+  --color-label-teal-bg: var(--palette-teal-850);       --color-label-teal-text: var(--palette-blue-125);
+  --color-label-green-bg: var(--palette-emerald-850);   --color-label-green-text: var(--palette-emerald-100);
+  --color-label-purple-bg: var(--palette-purple-850);   --color-label-purple-text: var(--palette-purple-200);
+  --color-label-magenta-bg: var(--palette-magenta-850); --color-label-magenta-text: var(--palette-magenta-200);
+  --color-label-orange-bg: var(--palette-orange-850);   --color-label-orange-text: var(--palette-orange-200);
+  --shadow-raised: 0 0 0 1px var(--palette-white-a08), 0 2px 8px var(--palette-black-a50);
+  --shadow-overlay: inset 0 1px 0 var(--palette-white-a04), 0 0 0 1px var(--palette-white-a11), 0 24px 72px var(--palette-black-a90);
+}
+
+/* ---------- Alto contraste: segue a preferência do sistema, no claro e no escuro ---------- */
+@media (prefers-contrast: more) {
+  :root, :root:not([data-theme="light"]), :root[data-theme="light"], :root[data-theme="dark"] {
+    --color-border: var(--color-border-bold);
+    --color-sidebar-border: var(--color-border-bold);
+    --color-text-subtle: var(--color-text);
+    --color-text-subtlest: var(--color-text);
+    --color-text-disabled: var(--color-text-subtle);
+    --color-icon-subtle: var(--color-icon);
+    --focus-ring-width: 3px;
+  }
+}
+:root[data-contrast="more"], :root[data-contrast="more"][data-theme="light"], :root[data-contrast="more"][data-theme="dark"] {
+  --color-border: var(--color-border-bold);
+  --color-sidebar-border: var(--color-border-bold);
+  --color-text-subtle: var(--color-text);
+  --color-text-subtlest: var(--color-text);
+  --color-text-disabled: var(--color-text-subtle);
+  --color-icon-subtle: var(--color-icon);
+  --focus-ring-width: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-medium: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* L77 · Gradientes (feitos das cores do DS com color-mix, acompanhando o tema). */
+:root {
+  --gradient-ocean:  linear-gradient(120deg, var(--color-icon-brand), color-mix(in srgb, var(--color-label-teal-text) 70%, var(--color-icon-success)));
+  --gradient-aurora: linear-gradient(120deg, var(--color-icon-brand), var(--color-icon-discovery) 50%, color-mix(in srgb, var(--color-label-magenta-text) 80%, white));
+  --gradient-sunset: linear-gradient(120deg, var(--color-icon-warning), color-mix(in srgb, var(--color-label-magenta-text) 85%, white));
+  --gradient-meadow: linear-gradient(120deg, var(--color-icon-success), color-mix(in srgb, var(--color-label-teal-text) 80%, var(--color-icon-brand)));
+  --gradient-potato: linear-gradient(120deg, color-mix(in srgb, var(--color-icon-warning) 55%, var(--color-canvas-sand)), var(--color-icon-success));
+}

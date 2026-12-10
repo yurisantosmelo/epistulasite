@@ -1,0 +1,169 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/google-account",
+      "destination": "/google-account.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/announcement",
+      "destination": "/blog-announcement.html"
+    },
+    {
+      "source": "/blog/microsoft-and-imap",
+      "destination": "/blog-microsoft-and-imap.html"
+    },
+    {
+      "source": "/blog/encrypted-database",
+      "destination": "/blog-encrypted-database.html"
+    },
+    {
+      "source": "/blog/remote-images",
+      "destination": "/blog-remote-images.html"
+    },
+    {
+      "source": "/blog/linux",
+      "destination": "/blog-linux.html"
+    },
+    {
+      "source": "/blog/design-system",
+      "destination": "/blog-design-system.html"
+    },
+    {
+      "source": "/blog/auto-update",
+      "destination": "/blog-auto-update.html"
+    },
+    {
+      "source": "/pt-br",
+      "destination": "/pt-br/index.html"
+    },
+    {
+      "source": "/pt-br/privacidade",
+      "destination": "/pt-br/privacidade.html"
+    },
+    {
+      "source": "/pt-br/termos",
+      "destination": "/pt-br/termos.html"
+    },
+    {
+      "source": "/pt-br/conta-google",
+      "destination": "/pt-br/conta-google.html"
+    },
+    {
+      "source": "/pt-br/blog",
+      "destination": "/pt-br/blog.html"
+    },
+    {
+      "source": "/pt-br/blog/anuncio",
+      "destination": "/pt-br/blog-anuncio.html"
+    },
+    {
+      "source": "/pt-br/blog/contas-microsoft-e-imap",
+      "destination": "/pt-br/blog-contas-microsoft-e-imap.html"
+    },
+    {
+      "source": "/pt-br/blog/banco-cifrado",
+      "destination": "/pt-br/blog-banco-cifrado.html"
+    },
+    {
+      "source": "/pt-br/blog/imagens-remotas",
+      "destination": "/pt-br/blog-imagens-remotas.html"
+    },
+    {
+      "source": "/pt-br/blog/linux",
+      "destination": "/pt-br/blog-linux.html"
+    },
+    {
+      "source": "/pt-br/blog/design-system",
+      "destination": "/pt-br/blog-design-system.html"
+    },
+    {
+      "source": "/pt-br/blog/atualizacao-automatica",
+      "destination": "/pt-br/blog-atualizacao-automatica.html"
+    },
+    {
+      "source": "/privacidade",
+      "destination": "/pt-br/privacidade.html"
+    },
+    {
+      "source": "/termos",
+      "destination": "/pt-br/termos.html"
+    },
+    {
+      "source": "/conta-google",
+      "destination": "/pt-br/conta-google.html"
+    },
+    {
+      "source": "/blog/anuncio",
+      "destination": "/pt-br/blog-anuncio.html"
+    },
+    {
+      "source": "/privacidade.html",
+      "destination": "/pt-br/privacidade.html"
+    },
+    {
+      "source": "/termos.html",
+      "destination": "/pt-br/termos.html"
+    },
+    {
+      "source": "/conta-google.html",
+      "destination": "/pt-br/conta-google.html"
+    },
+    {
+      "source": "/blog-anuncio.html",
+      "destination": "/pt-br/blog-anuncio.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

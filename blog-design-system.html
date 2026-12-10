@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A design system for a dense email client. | EpistulaMail</title>
+<meta name="description" content="Why the app, website, and documentation all share the same tokens and components.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://www.epistulamail.com/blog/design-system">
+<link rel="alternate" hreflang="pt-BR" href="https://www.epistulamail.com/pt-br/blog/design-system">
+<link rel="alternate" hreflang="x-default" href="https://www.epistulamail.com/blog/design-system">
+<link rel="icon" href="/images/logo/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/images/logo/epistulamail-192.png" sizes="192x192">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/ds/tokens.css">
+<link rel="stylesheet" href="/ds/components.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- ds-icons -->
+<a class="btn btn--primary site-skip" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-container site-header__inner">
+    <a class="wordmark wordmark--sm site-brand" href="/#top" aria-label="EpistulaMail, home">
+      <img class="site-logo" src="/images/logo/epistulamail-96.png" width="28" height="28" alt="">EpistulaMail
+    </a>
+    <div class="site-header__end">
+      <nav class="site-nav" aria-label="Sections">
+        <div class="site-nav__group">
+          <a class="site-nav__trigger" href="/#features" aria-haspopup="true">Features <svg class="i i--sm"><use href="#i-chevron-down"/></svg></a>
+          <div class="site-nav__menu menu" role="menu" aria-label="Features">
+            <a class="menu-item" role="menuitem" href="/blog">Blog</a>
+            <a class="menu-item" role="menuitem" href="/#about">Who is behind it</a>
+          </div>
+        </div>
+        <a href="/#security">Security</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a class="site-nav__docs" href="https://docs.epistulamail.com/en/">Docs <svg class="i i--sm"><use href="#i-link"/></svg></a>
+      </nav>
+      <details class="site-lang" data-lang>
+        <summary class="btn btn--subtle lang-button" aria-label="Language" aria-haspopup="menu"><svg class="i"><use href="#i-globe"/></svg><span class="lang-button__code">EN</span><svg class="i i--sm"><use href="#i-chevron-down"/></svg></summary>
+        <div class="menu site-lang__menu" role="menu" aria-label="Language">
+          <a class="menu-item is-selected" role="menuitemradio" aria-checked="true" href="/blog/design-system" lang="en" hreflang="en"><span class="menu-item__text">English</span><span class="menu-item__meta">EN</span></a>
+          <a class="menu-item" role="menuitemradio" aria-checked="false" href="/pt-br/blog/design-system" lang="pt-BR" hreflang="pt-BR"><span class="menu-item__text">Português (Brasil)</span><span class="menu-item__meta">PT-BR</span></a>
+        </div>
+      </details>
+      <button class="btn btn--subtle btn--icon" id="site-theme" type="button" aria-label="Switch theme"><svg class="i"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <article class="post">
+    <div class="post__main">
+      <a class="post__back" href="/blog">← All posts</a>
+
+      <header class="post__head">
+        <p class="post__label">Design · October 28, 2026</p>
+        <h1 class="post__title">A design system for a dense email client.</h1>
+        <p class="post__lede">Why the app, website, and documentation all share the same tokens and components.</p>
+        <div class="post__meta">
+          <span class="post__author"><span class="avatar avatar--sm avatar--purple">YM<img class="avatar__img" alt="Yuri Melo" src="/images/yuri-melo.jpg"></span> Yuri Melo</span>
+          <span>October 28, 2026</span>
+          <span>4 min read</span>
+        </div>
+      </header>
+
+      <div class="post__body">
+        <p>EpistulaMail's app, website, and documentation all share a single visual source of truth: the repository's design system. It builds on the Atlassian Design System, adapted for a dense inbox, targeting WCAG 2.2 AA in both light and dark themes.</p>
+        <h2 id="tokens-over-raw-values">Tokens instead of raw values</h2>
+        <p>Colors, typography, spacing, and motion all live in semantic tokens. Components use only those tokens—never raw values. The website and documentation copy those exact files at build time, so changing a color is a change in one place.</p>
+        <h2 id="four-principles-in-order">Four principles, in order</h2>
+        <p>When two components pull in different directions, these principles break the tie: density with breathing room; reading first; one gesture per action, with Undo on every destructive action; and state always visible. An unread email, for instance, changes weight, dot, and date emphasis—never color alone.</p>
+        <h2 id="accessibility-as-a-requirement">Accessibility as a baseline</h2>
+        <p>Text contrast at 4.5:1, visible 2 px focus rings, hit targets of at least 24×24 px, full support for prefers-reduced-motion, and complete keyboard access. An automated check (ds:check) runs in CI to catch stray tokens.</p>
+        <p>The design system is public in the repository's design-system directory. If you care about interfaces, feel free to read it, critique it, and propose improvements.</p>
+
+        <p class="post__sign">Yuri Melo</p>
+
+        <div class="post__actions">
+          <a class="btn btn--primary" href="{{release.windows}}" download><svg class="i"><use href="#i-download"/></svg>Download EpistulaMail</a>
+          <a class="btn btn--subtle site-btn-ghost" href="https://docs.epistulamail.com/en/">Read the docs</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="post__aside" aria-label="On this page">
+      <div>
+        <p class="post__label">On this page</p>
+        <nav class="post__toc"><a href="#tokens-over-raw-values">Tokens instead of raw values</a><a href="#four-principles-in-order">Four principles, in order</a><a href="#accessibility-as-a-requirement">Accessibility as a baseline</a></nav>
+      </div>
+      <div class="post__related">
+        <p class="post__label">Keep reading</p>
+        <a href="/blog/announcement">One person, one email client.</a><a href="/blog/microsoft-and-imap">Outlook, Hotmail, and manual IMAP accounts are on the way.</a><a href="/blog/encrypted-database">Your emails in an encrypted database, with the key in your OS keyring.</a>
+      </div>
+    </aside>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="site-container">
+    <div class="site-footer__grid">
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="/#features">Features</a></li><li><a href="/#security">Security</a></li><li><a href="/#roadmap">Roadmap</a></li><li><a href="/#download">Download</a></li><li><a href="/#contribute">Contribute</a></li></ul>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <ul><li><a href="https://docs.epistulamail.com/en/">Documentation</a></li><li><a href="https://docs.epistulamail.com/en/instalacao/">Installation</a></li><li><a href="https://docs.epistulamail.com/en/guia/contas/">Accounts &amp; providers</a></li><li><a href="https://docs.epistulamail.com/en/guia/busca/">Search</a></li><li><a href="https://docs.epistulamail.com/en/guia/privacidade/">Privacy</a></li></ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul><li><a href="https://github.com/elyosemite/epistulamail">Code on GitHub</a></li><li><a href="https://github.com/elyosemite/epistulamail/tree/main/design-system">Design system</a></li><li><a href="https://docs.epistulamail.com/en/guia/versoes/historico/">Releases</a></li><li><a href="https://github.com/elyosemite/epistulamail/issues">Issues</a></li></ul>
+      </div>
+      <div>
+        <h4>Security</h4>
+        <ul><li><a href="https://github.com/elyosemite/epistulamail/blob/main/docs/arquitetura-e-ameacas.md">Threat model</a></li><li><a href="https://github.com/elyosemite/epistulamail/security">Report an issue</a></li><li><a href="/google-account">Your Google account</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of use</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <a class="wordmark wordmark--sm" href="/#top" style="text-decoration:none;color:var(--color-text)"><img class="site-logo" src="/images/logo/epistulamail-96.png" width="28" height="28" alt="">EpistulaMail</a>
+      <span>No cookies, no tracking, no third parties. Your messages stay on your computer.</span>
+    </div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy · EpistulaMail</title>
+<meta name="description" content="What EpistulaMail accesses, where your data is stored, and what servers it connects to.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://www.epistulamail.com/privacy">
+<link rel="alternate" hreflang="pt-BR" href="https://www.epistulamail.com/pt-br/privacidade">
+<link rel="alternate" hreflang="x-default" href="https://www.epistulamail.com/privacy">
+<link rel="icon" href="/images/logo/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/images/logo/epistulamail-192.png" sizes="192x192">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/ds/tokens.css">
+<link rel="stylesheet" href="/ds/components.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- ds-icons -->
+<a class="btn btn--primary site-skip" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-container site-header__inner">
+    <a class="wordmark wordmark--sm site-brand" href="/#top" aria-label="EpistulaMail, home">
+      <img class="site-logo" src="/images/logo/epistulamail-96.png" width="28" height="28" alt="">EpistulaMail
+    </a>
+    <div class="site-header__end">
+      <nav class="site-nav" aria-label="Sections">
+        <div class="site-nav__group">
+          <a class="site-nav__trigger" href="/#features" aria-haspopup="true">Features <svg class="i i--sm"><use href="#i-chevron-down"/></svg></a>
+          <div class="site-nav__menu menu" role="menu" aria-label="Features">
+            <a class="menu-item" role="menuitem" href="/blog">Blog</a>
+            <a class="menu-item" role="menuitem" href="/#about">Who is behind it</a>
+          </div>
+        </div>
+        <a href="/#security">Security</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a class="site-nav__docs" href="https://docs.epistulamail.com/en/">Docs <svg class="i i--sm"><use href="#i-link"/></svg></a>
+      </nav>
+      <details class="site-lang" data-lang>
+        <summary class="btn btn--subtle lang-button" aria-label="Language" aria-haspopup="menu"><svg class="i"><use href="#i-globe"/></svg><span class="lang-button__code">EN</span><svg class="i i--sm"><use href="#i-chevron-down"/></svg></summary>
+        <div class="menu site-lang__menu" role="menu" aria-label="Language">
+          <a class="menu-item is-selected" role="menuitemradio" aria-checked="true" href="/privacy" lang="en" hreflang="en"><span class="menu-item__text">English</span><span class="menu-item__meta">EN</span></a>
+          <a class="menu-item" role="menuitemradio" aria-checked="false" href="/pt-br/privacidade" lang="pt-BR" hreflang="pt-BR"><span class="menu-item__text">Português (Brasil)</span><span class="menu-item__meta">PT-BR</span></a>
+        </div>
+      </details>
+      <button class="btn btn--subtle btn--icon" id="site-theme" type="button" aria-label="Switch theme"><svg class="i"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <article class="site-container site-doc">
+    <p class="site-label">Effective since October 29, 2026</p>
+    <h1 class="site-h2">Privacy policy</h1>
+    <p class="site-doc__lede">EpistulaMail is a desktop email client that runs on your computer. There is no EpistulaMail account, no EpistulaMail server receiving your messages, and no usage tracking. This page explains what the app accesses, where it stores data, and which servers it connects to.</p>
+
+    <h2>Who we are</h2>
+    <p>EpistulaMail is an open-source project maintained by Yuri Melo. The source code is published at <a href="https://github.com/elyosemite/epistulamail">github.com/elyosemite/epistulamail</a>, so anyone can verify everything stated on this page.</p>
+
+    <h2>Data EpistulaMail accesses</h2>
+    <p>When you connect a Google or Microsoft account, EpistulaMail requests permission to:</p>
+    <ul>
+      <li><b>Read, send, and organize Google emails</b> (scope <code>https://mail.google.com/</code>) over IMAP and SMTP. This is the only Google scope that grants access to those protocols.</li>
+      <li><b>Read, send, and organize Microsoft emails</b> (scopes <code>Mail.ReadWrite</code> and <code>Mail.Send</code>) over Microsoft Graph.</li>
+      <li><b>Identify your account</b> (scopes <code>openid</code>, <code>email</code>, and <code>profile</code> on Google; <code>openid</code>, <code>profile</code>, <code>email</code>, <code>User.Read</code>, and <code>offline_access</code> on Microsoft): your email address, display name, and profile photo (if available), to display the account in the app and keep the connection active.</li>
+    </ul>
+    <p>This data is used solely to display, search, compose, send, and organize your emails inside the app at your request. It is never used for advertising, sold, shared with anyone, or used to train artificial intelligence models. EpistulaMail does not ask Microsoft for access to contacts, calendars, files, or OneDrive.</p>
+
+    <h2>Where your data lives</h2>
+    <ul>
+      <li>Messages, contacts, folders, and settings are stored <b>only on your computer</b>, inside an AES-256 encrypted database (SQLCipher).</li>
+      <li>The database key and account access tokens live in your operating system keyring: Windows Credential Manager on Windows, and Secret Service (GNOME Keyring or KWallet) on Linux, protected by your session.</li>
+      <li>Your Google or Microsoft password never passes through EpistulaMail: sign-in happens on the provider's page in your browser.</li>
+      <li>For manual IMAP/SMTP accounts, the password is stored in the system keyring and sent only to the server you configure, over TLS.</li>
+      <li>App diagnostic logs never contain message content, addresses, subjects, passwords, or tokens.</li>
+    </ul>
+
+    <h2>What servers EpistulaMail connects to</h2>
+    <ul>
+      <li><b>Google and Microsoft</b>: for OAuth sign-in; IMAP and SMTP on Google; Microsoft Graph on Microsoft; and to revoke access when you sign out.</li>
+      <li><b>Servers you configure</b>: for manual accounts, EpistulaMail connects to the IMAP and SMTP servers you enter.</li>
+      <li><b>OpenPGP key servers</b> (such as <code>keys.openpgp.org</code>): only when you explicitly search for someone's key.</li>
+      <li><b>Remote images inside an email</b>: blocked by default and downloaded directly from the sender's server only when you allow them for that message.</li>
+    </ul>
+    <p>EpistulaMail sends no data to any server of our own, nor to analytics, advertising, or crash-reporting services.</p>
+
+    <h2>Limited use of Google data</h2>
+    <p>EpistulaMail's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>Microsoft data</h2>
+    <p>For personal Microsoft accounts, EpistulaMail requests only the Microsoft Graph scopes <code>Mail.ReadWrite</code>, <code>Mail.Send</code>, <code>User.Read</code>, <code>openid</code>, <code>profile</code>, <code>email</code>, and <code>offline_access</code>. Data is used solely to read, search, compose, send, and organize emails at the user's request; it is never used for advertising, sold, shared, or used to train models. Access can be revoked at any time at <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>.</p>
+
+    <h2>How to delete your data</h2>
+    <ul>
+      <li><b>Signing out of an account</b> in EpistulaMail deletes the local token and revokes access with Google where supported; for Microsoft, the local token is deleted and access can be revoked at <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a>. If you choose, that account's local messages are deleted from your computer as well.</li>
+      <li><b>Uninstalling</b> EpistulaMail removes the application; local data remains in the app data folder (on Windows, <code>%APPDATA%\br.com.epistula.desktop</code>; on Linux, <code>~/.local/share/br.com.epistula.desktop</code>) and credentials in the system keyring ("epistula" entries), and can be deleted there.</li>
+      <li>You can also revoke access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> for Google and <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a> for Microsoft.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>EpistulaMail is not directed at children under 13 and collects no personal data from anyone.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the updated version is published on this page with the new effective date at the top, and the full history stays in the project repository.</p>
+
+    <h2>Contact</h2>
+    <p>Privacy questions: open a <a href="https://github.com/elyosemite/epistulamail/issues">GitHub issue</a>. To report a security issue privately, use <a href="https://github.com/elyosemite/epistulamail/security">the project's security page</a>.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="site-container">
+    <div class="site-footer__grid">
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="/#features">Features</a></li><li><a href="/#security">Security</a></li><li><a href="/#roadmap">Roadmap</a></li><li><a href="/#download">Download</a></li><li><a href="/#contribute">Contribute</a></li></ul>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <ul><li><a href="https://docs.epistulamail.com/en/">Documentation</a></li><li><a href="https://docs.epistulamail.com/en/instalacao/">Installation</a></li><li><a href="https://docs.epistulamail.com/en/guia/contas/">Accounts &amp; providers</a></li><li><a href="https://docs.epistulamail.com/en/guia/busca/">Search</a></li><li><a href="https://docs.epistulamail.com/en/guia/privacidade/">Privacy</a></li></ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul><li><a href="https://github.com/elyosemite/epistulamail">Code on GitHub</a></li><li><a href="https://github.com/elyosemite/epistulamail/tree/main/design-system">Design system</a></li><li><a href="https://docs.epistulamail.com/en/guia/versoes/historico/">Releases</a></li><li><a href="https://github.com/elyosemite/epistulamail/issues">Issues</a></li></ul>
+      </div>
+      <div>
+        <h4>Security</h4>
+        <ul><li><a href="https://github.com/elyosemite/epistulamail/blob/main/docs/arquitetura-e-ameacas.md">Threat model</a></li><li><a href="https://github.com/elyosemite/epistulamail/security">Report an issue</a></li><li><a href="/google-account">Your Google account</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of use</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <a class="wordmark wordmark--sm" href="/#top" style="text-decoration:none;color:var(--color-text)"><img class="site-logo" src="/images/logo/epistulamail-96.png" width="28" height="28" alt="">EpistulaMail</a>
+      <span>No cookies, no tracking, no third parties. Your messages stay on your computer.</span>
+    </div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

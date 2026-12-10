@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EpistulaMail | your email, encrypted on your computer</title>
+<meta name="description" content="A desktop email client that keeps your messages on your computer, encrypted, and never routes them through our servers.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://www.epistulamail.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.epistulamail.com/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://www.epistulamail.com/">
+<link rel="icon" href="/images/logo/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/images/logo/epistulamail-192.png" sizes="192x192">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/ds/tokens.css">
+<link rel="stylesheet" href="/ds/components.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- ds-icons -->
+<a class="btn btn--primary site-skip" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-container site-header__inner">
+    <a class="wordmark wordmark--sm site-brand" href="#top" aria-label="EpistulaMail, home">
+      <img class="site-logo" src="/images/logo/epistulamail-96.png" width="28" height="28" alt="">EpistulaMail
+    </a>
+    <div class="site-header__end">
+      <nav class="site-nav" aria-label="Sections">
+        <div class="site-nav__group">
+          <a class="site-nav__trigger" href="#features" aria-haspopup="true">Features <svg class="i i--sm"><use href="#i-chevron-down"/></svg></a>
+          <div class="site-nav__menu menu" role="menu" aria-label="Features">
+            <a class="menu-item" role="menuitem" href="/blog">Blog</a>
+            <a class="menu-item" role="menuitem" href="#about">Who is behind it</a>
+          </div>
+        </div>
+        <a href="#security">Security</a>
+        <a href="#roadmap">Roadmap</a>
+        <a class="site-nav__docs" href="https://docs.epistulamail.com/en/">Docs <svg class="i i--sm"><use href="#i-link"/></svg></a>
+      </nav>
+      <details class="site-lang" data-lang>
+        <summary class="btn btn--subtle lang-button" aria-label="Language" aria-haspopup="menu"><svg class="i"><use href="#i-globe"/></svg><span class="lang-button__code">EN</span><svg class="i i--sm"><use href="#i-chevron-down"/></svg></summary>
+        <div class="menu site-lang__menu" role="menu" aria-label="Language">
+          <a class="menu-item is-selected" role="menuitemradio" aria-checked="true" href="/" lang="en" hreflang="en"><span class="menu-item__text">English</span><span class="menu-item__meta">EN</span></a>
+          <a class="menu-item" role="menuitemradio" aria-checked="false" href="/pt-br/" lang="pt-BR" hreflang="pt-BR"><span class="menu-item__text">Português (Brasil)</span><span class="menu-item__meta">PT-BR</span></a>
+        </div>
+      </details>
+      <button class="btn btn--subtle btn--icon" id="site-theme" type="button" aria-label="Switch theme"><svg class="i"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <!-- ================================================================== hero -->
+  <section class="site-hero" id="top" aria-labelledby="s-hero">
+    <div class="site-ascii" aria-hidden="true"><pre data-ascii></pre></div>
+    <div class="site-hero__content">
+      <img class="site-hero__mark" src="/images/logo/epistulamail-96.png" width="64" height="64" alt="">
+      <p class="site-eyebrow">Open source · On your computer · No server of ours</p>
+      <h1 class="site-display" id="s-hero">Email on your computer. <span class="site-accent">Encrypted.</span></h1>
+      <p class="site-hero__lede">EpistulaMail is a free, open-source email client for Windows and Linux. It connects your Google and Microsoft accounts to read, search, write, send, and organize your email, storing everything only on your computer in an encrypted database.</p>
+      <p class="site-hero__ownership">No EpistulaMail account. No cloud. No telemetry.<br><span>Your data stays with you.</span></p>
+      <div class="site-hero__actions">
+        <div class="site-download" data-download><div class="btn-split"><a class="btn btn--primary" href="{{release.windows}}" data-download-main download><svg class="i"><use href="#i-download"/></svg>Download EpistulaMail</a><button class="btn btn--primary" type="button" aria-label="Choose your system" aria-haspopup="menu" aria-expanded="false" data-download-toggle><svg class="i"><use href="#i-chevron-down"/></svg></button></div><div class="menu site-download__menu" role="menu" aria-label="Choose your system" hidden data-download-menu><a class="menu-item" role="menuitem" href="{{release.windows}}" data-download-windows download><svg class="i"><use href="#i-download"/></svg><span class="menu-item__text">Windows 10 &amp; 11 (64-bit)</span></a><a class="menu-item" role="menuitem" href="{{release.linuxAppImage}}" data-download-linux-appimage download><svg class="i"><use href="#i-download"/></svg><span class="menu-item__text">Linux (AppImage)</span></a><a class="menu-item" role="menuitem" href="{{release.linuxDeb}}" data-download-linux-deb download><svg class="i"><use href="#i-download"/></svg><span class="menu-item__text">Linux (Debian/Ubuntu, .deb)</span></a></div></div>
+        <a class="btn btn--subtle site-btn-ghost" href="https://docs.epistulamail.com/en/">Read the docs</a>
+        <a class="btn btn--subtle site-btn-ghost" href="#features">See features</a>
+      </div>
+      <p class="site-version">{{release.label}} · Windows 10 &amp; 11 and Linux, 64-bit · free · <a href="{{release.page}}">release notes</a></p>
+    </div>
+  </section>
+
+  <div class="site-rail">
+    <!-- ============================================================== installation -->
+    <section class="site-quickstart" id="install" aria-labelledby="s-install">
+      <div class="site-section-head">
+        <h2 class="site-eyebrow" id="s-install">Installation</h2>
+        <a class="site-section-link" href="{{release.page}}">All downloads <svg class="i i--sm"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="site-downloads">
+        <article class="site-download-card site-download-card--primary">
+          <p class="site-eyebrow">Windows</p>
+          <h3 class="site-download-card__title">Windows 10 &amp; 11</h3>
+          <p class="site-download-card__meta">64-bit · .exe installer · {{release.label}}</p>
+          <a class="btn btn--primary btn--block" href="{{release.windows}}" download><svg class="i"><use href="#i-download"/></svg>Download for Windows</a>
+        </article>
+        <article class="site-download-card">
+          <p class="site-eyebrow">Linux</p>
+          <h3 class="site-download-card__title">AppImage</h3>
+          <p class="site-download-card__meta">64-bit · no install needed · {{release.label}}</p>
+          <a class="btn btn--block" href="{{release.linuxAppImage}}" download><svg class="i"><use href="#i-download"/></svg>Download AppImage</a>
+        </article>
+        <article class="site-download-card">
+          <p class="site-eyebrow">Debian / Ubuntu</p>
+          <h3 class="site-download-card__title">.deb package</h3>
+          <p class="site-download-card__meta">64-bit · via package manager · {{release.label}}</p>
+          <a class="btn btn--block" href="{{release.linuxDeb}}" download><svg class="i"><use href="#i-download"/></svg>Download .deb</a>
+        </article>
+      </div>
+      <p class="site-quickstart__note">First time? Step-by-step instructions, SHA-256 checksums, and SmartScreen notes are in the <a href="https://docs.epistulamail.com/en/instalacao/">documentation</a>.</p>
+    </section>
+
+    <!-- ============================================================== features -->
+    <section class="site-chapters" id="features" aria-label="Features">
+
+      <article class="site-chapter" id="vault">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">The vault</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>Your email lives on your disk. <span class="site-accent site-accent--sm">Encrypted.</span></h2>
+            <p class="site-statement">Every message you open stays on your computer, in an AES-256 encrypted database. <span>If the network drops, your inbox is still right there.</span></p>
+            <ul class="site-list">
+              <li>SQLCipher database, with the key in your OS keyring</li>
+              <li>Read and search completely offline</li>
+              <li>Optional EpistulaMail password protects the key with Argon2id</li>
+              <li>No account, no cloud, no telemetry</li>
+            </ul>
+          </div>
+          <figure class="site-chapter__visual site-stack" aria-label="An encrypted, signed message with a send countdown and Undo">
+            <div class="site-panel" aria-hidden="true">
+              <div class="message message--card">
+                <div class="message__head"><span class="avatar avatar--lg avatar--green">AR<img class="avatar__img" alt="" src="/images/people/pessoa-5.webp"></span><div style="min-width:0"><div class="message__from">Ana Ribeiro <span class="message__addr">&lt;ana@lumen.example&gt;</span></div><div class="sec-status"><span class="sec-badge"><svg class="i"><use href="#i-lock"/></svg>Encrypted</span><span class="sec-badge"><svg class="i"><use href="#i-badge-check"/></svg>Signature verified</span></div></div><span class="message__time">10:42</span></div>
+                <div class="message__body"><p>Hi! Attached is version 3 of the contract, with the updates to clause 7.2.</p><p>If everything looks good, I can sign it today.</p></div>
+                <span class="attachment" style="margin-top:var(--space-150)"><span class="attachment__icon attachment__icon--pdf"><svg class="i i--lg"><use href="#i-file"/></svg></span><span style="min-width:0;display:grid"><span class="attachment__name">Lumen_Contract_v3.pdf</span><span class="attachment__meta">PDF · 1.8 MB</span></span></span>
+              </div>
+            </div>
+            <div class="toast toast--info" aria-hidden="true"><svg class="i"><use href="#i-send"/></svg><div><p class="toast__title">Sending in 5 s</p><p class="toast__desc">To: Ana Ribeiro</p><div class="toast__actions"><span class="btn btn--link">Undo</span></div></div><div class="progress toast__timer"><span style="width:60%"></span></div></div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="site-chapter" id="inbox">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">The inbox</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>An inbox that belongs only to you.</h2>
+            <p class="site-statement">The list, reader, and search all read from your local database: fast to open and available even offline. <span>Remote images stay blocked until you allow them.</span></p>
+            <ul class="site-list">
+              <li>Conversations as cards, with quoted replies collapsed</li>
+              <li>Tracking images blocked, one message at a time</li>
+              <li>Notifications without sender, subject, or message body</li>
+              <li>Third-party HTML sanitized before reaching the screen</li>
+            </ul>
+          </div>
+          <figure class="site-chapter__visual site-shot">
+            <div class="site-shot__frame"><img class="site-shot__img" src="/images/epistula-janela.webp" width="2183" height="1282" loading="lazy" decoding="async" alt="EpistulaMail showing three accounts, folders and labels, the message list, and an open newsletter in the reading pane"></div>
+            <figcaption>Three accounts, folders, message list, and reading pane in one place.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="site-chapter" id="accounts">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">Accounts</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>All your accounts together. Without handing over your password.</h2>
+            <p class="site-statement">Gmail, Outlook, and IMAP in the same rail, each with its own name, color, and avatar. <span>Sign-in happens in your browser, directly on the provider's page.</span></p>
+            <ul class="site-list">
+              <li>OAuth for Google and Microsoft—your password never touches the app</li>
+              <li>IMAP and SMTP for any other mail provider</li>
+              <li>Multiple accounts, each with its own rules and sync schedule</li>
+              <li>Signing out deletes the local token; you choose whether to keep local messages</li>
+              <li><a href="/google-account">How EpistulaMail uses your Google account</a></li>
+            </ul>
+          </div>
+          <figure class="site-chapter__visual site-accounts" aria-label="Account rail and connection options for Gmail and Outlook">
+            <nav class="account-rail" aria-hidden="true">
+              <div class="account-rail__list" role="list">
+                <div role="listitem"><span class="account-rail__item" aria-current="true"><span class="avatar avatar--lg avatar--purple">W<img class="avatar__img" alt="" src="/images/people/pessoa-1.webp"></span><span class="badge badge--primary account-rail__badge">12</span><span class="account-rail__name">Work</span></span></div>
+                <div role="listitem"><span class="account-rail__item"><span class="avatar avatar--lg">P<img class="avatar__img" alt="" src="/images/people/pessoa-1.webp"></span><span class="badge badge--primary account-rail__badge">4</span><span class="account-rail__name">Personal</span></span></div>
+                <div role="listitem"><span class="account-rail__item"><span class="avatar avatar--lg avatar--orange">F<img class="avatar__img" alt="" src="/images/people/pessoa-4.webp"></span><span class="account-rail__name">Family</span></span></div>
+                <div role="listitem"><span class="account-rail__item"><span class="avatar avatar--lg avatar--archive"><svg class="i"><use href="#i-archive"/></svg></span><span class="account-rail__name">Archive</span></span></div>
+              </div>
+              <div class="account-rail__sep" role="separator"></div>
+              <span class="account-rail__add"><svg class="i"><use href="#i-plus"/></svg></span>
+            </nav>
+            <div class="site-panel">
+              <div class="setting-list">
+                <div class="setting-list__row setting-list__row--toggle"><span class="avatar avatar--purple">W<img class="avatar__img" alt="" src="/images/people/pessoa-1.webp"></span><div class="setting-list__name"><span class="setting-list__title">Work</span><span class="setting-list__sub">rafael.dias@lumen.example</span></div><span class="lozenge">5 min</span></div>
+                <div class="setting-list__row setting-list__row--toggle"><span class="avatar">P<img class="avatar__img" alt="" src="/images/people/pessoa-1.webp"></span><div class="setting-list__name"><span class="setting-list__title">Personal</span><span class="setting-list__sub">rafael.dias@example.com</span></div><span class="lozenge">1 min</span></div>
+                <div class="setting-list__row setting-list__row--toggle"><span class="avatar avatar--orange">F<img class="avatar__img" alt="" src="/images/people/pessoa-4.webp"></span><div class="setting-list__name"><span class="setting-list__title">Family</span><span class="setting-list__sub">family.dias@example.com</span></div><span class="lozenge">Manual</span></div>
+              </div>
+              <ul class="provider-grid" role="list">
+                <li><span class="provider-card"><span class="provider-card__icon"><svg class="i"><use href="#i-mail"/></svg></span><span class="provider-card__text"><span class="provider-card__name">Gmail</span><span class="provider-card__desc">Sign in with Google</span></span></span></li>
+                <li><span class="provider-card"><span class="provider-card__icon"><svg class="i"><use href="#i-mail"/></svg></span><span class="provider-card__text"><span class="provider-card__name">Outlook</span><span class="provider-card__desc">Outlook.com, Hotmail &amp; Live</span></span></span></li>
+              </ul>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="site-chapter" id="search">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">Search</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>Find any email. From any account. Offline.</h2>
+            <p class="site-statement">Type "from: Ana" and the query turns into a chip: <span>person, date range, and attachment in plain sight, across every account.</span></p>
+            <ul class="site-list">
+              <li>People, date range, attachments, and folders as chips</li>
+              <li>Search all accounts and imported archives at once</li>
+              <li>Saved searches right in the folder sidebar, with unread counts</li>
+              <li>Apply rules directly to search results, with live preview and Undo</li>
+            </ul>
+          </div>
+          <figure class="site-chapter__visual site-stage" aria-label="Search field with filter chips and results across three accounts">
+            <div class="site-panel site-search" aria-hidden="true">
+              <div class="input input--search chip-input is-focus"><svg class="i"><use href="#i-search"/></svg>
+                <span class="chip"><span class="chip__op">From</span><span class="avatar avatar--green">AR<img class="avatar__img" alt="" src="/images/people/pessoa-5.webp"></span><span class="chip__name">Ana Ribeiro</span><span class="chip__remove"><svg class="i i--sm"><use href="#i-x"/></svg></span></span>
+                <span class="chip chip--filter"><svg class="i"><use href="#i-clock"/></svg><span class="chip__name">This year</span><span class="chip__remove"><svg class="i i--sm"><use href="#i-x"/></svg></span></span>
+                <span class="chip chip--filter"><svg class="i"><use href="#i-clip"/></svg><span class="chip__name">Has attachment</span><span class="chip__remove"><svg class="i i--sm"><use href="#i-x"/></svg></span></span>
+                <input value="contract from: ca" tabindex="-1">
+              </div>
+              <div class="menu menu--wide" style="position:static">
+                <div class="menu__heading">People</div>
+                <span class="menu-item is-selected"><span class="avatar avatar--sm avatar--magenta">CL<img class="avatar__img" alt="" src="/images/people/pessoa-3.webp"></span><span class="menu-item__text">Carla Lima</span><span class="menu-item__meta">carla@lumen.example · 214</span></span>
+                <span class="menu-item"><span class="avatar avatar--sm avatar--teal">CM<img class="avatar__img" alt="" src="/images/people/pessoa-6.webp"></span><span class="menu-item__text">Caio Moreira</span><span class="menu-item__meta">caio@studio.example · 9</span></span>
+              </div>
+              <div class="site-results">
+                <div class="search-bar">
+                  <span class="search-bar__count">3 results</span>
+                  <div class="segmented"><span class="btn btn--compact" aria-checked="false">This account</span><span class="btn btn--compact" aria-checked="true">All accounts</span></div>
+                  <div class="search-bar__end"><span class="btn btn--subtle btn--compact"><svg class="i"><use href="#i-plus"/></svg>Save search</span></div>
+                </div>
+                <div class="thread-list thread-list--standard">
+                  <div class="thread is-unread"><input type="checkbox" class="checkbox thread__check" tabindex="-1"><span class="star-btn thread__star" aria-pressed="false"><svg class="i"><use href="#i-star"/></svg></span><div class="thread__from"><span class="thread__from-name">Ana Ribeiro</span></div><div class="thread__meta"><span class="thread__date">10:42</span></div><div class="thread__subject"><span class="avatar avatar--xs avatar--purple thread__account">W</span><span class="label">Inbox</span><span class="thread__subject-text">Contract review: Lumen Supplier</span><span class="thread__icons"><svg class="i i--sm"><use href="#i-clip"/></svg></span></div></div>
+                  <div class="thread"><input type="checkbox" class="checkbox thread__check" tabindex="-1"><span class="star-btn thread__star" aria-pressed="true"><svg class="i"><use href="#i-star"/></svg></span><div class="thread__from"><span class="thread__from-name">Ana Ribeiro</span></div><div class="thread__meta"><span class="thread__date">Sep 2</span></div><div class="thread__subject"><span class="avatar avatar--xs thread__account">P</span><span class="label label--purple">Legal</span><span class="thread__subject-text">Signed apartment lease contract</span><span class="thread__icons"><svg class="i i--sm"><use href="#i-clip"/></svg></span></div></div>
+                  <div class="thread"><input type="checkbox" class="checkbox thread__check" tabindex="-1"><span class="star-btn thread__star" aria-pressed="false"><svg class="i"><use href="#i-star"/></svg></span><div class="thread__from"><span class="thread__from-name">Ana Ribeiro</span></div><div class="thread__meta"><span class="thread__date">Mar</span></div><div class="thread__subject"><span class="avatar avatar--xs avatar--archive thread__account"><svg class="i"><use href="#i-archive"/></svg></span><span class="label">Sent</span><span class="thread__subject-text">Old contract draft</span><span class="thread__icons"><svg class="i i--sm"><use href="#i-clip"/></svg></span></div></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="site-chapter" id="rules">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">Rules</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>Rules that read like sentences.</h2>
+            <p class="site-statement">If the sender contains <b>@store.com</b>, move to Shopping. <span>Preview matches before saving, and Undo afterward.</span></p>
+            <ul class="site-list">
+              <li>Conditions for sender, subject, body, attachments, size, and state</li>
+              <li>Actions like move, archive, label, star, and notify</li>
+              <li>Live preview of every message the rule would match</li>
+              <li>30-day execution history with one-click Undo per batch</li>
+            </ul>
+          </div>
+          <figure class="site-chapter__visual site-rule-visual" aria-label="Two rules read as sentences, with condition and action">
+            <div class="rule-list" aria-hidden="true">
+              <div class="rule-row"><span class="rule-row__grip"><svg class="i"><use href="#i-grip"/></svg></span><input type="checkbox" class="toggle" checked tabindex="-1"><div class="rule-row__body"><span class="rule-row__name">Newsletters</span><span class="rule-sentence">If <span class="rule-term">from a mailing list</span><svg class="i i--sm"><use href="#i-arrow-right"/></svg><span class="rule-term rule-term--action"><svg class="i"><use href="#i-folder-move"/></svg>Move to Reading</span></span></div></div>
+              <div class="rule-row"><span class="rule-row__grip"><svg class="i"><use href="#i-grip"/></svg></span><input type="checkbox" class="toggle" checked tabindex="-1"><div class="rule-row__body"><span class="rule-row__name">Receipts</span><span class="rule-sentence">If <span class="rule-term">Subject contains invoice</span><svg class="i i--sm"><use href="#i-arrow-right"/></svg><span class="rule-term rule-term--action"><svg class="i"><use href="#i-tag"/></svg>Finance</span></span></div></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="site-chapter" id="encryption">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">Encryption</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>OpenPGP and S/MIME in the same composer.</h2>
+            <p class="site-statement">The lock turns on automatically when every recipient has a key or certificate. <span>Even the subject line can be protected.</span></p>
+            <ul class="site-list">
+              <li>Curve25519, RSA 4096, and experimental post-quantum keys</li>
+              <li>S/MIME certificates with the full chain visible</li>
+              <li>Signature verification badges while reading</li>
+              <li>Thunderbird-style key acceptance workflow</li>
+            </ul>
+          </div>
+          <figure class="site-chapter__visual site-stage" aria-label="An encrypted message, OpenPGP key table, and S/MIME composer">
+            <div class="site-panel site-crypto" aria-hidden="true">
+              <div class="message message--card"><div class="message__head"><span class="avatar avatar--lg avatar--green">AR<img class="avatar__img" alt="" src="/images/people/pessoa-5.webp"></span><div style="min-width:0"><div class="message__from">Ana Ribeiro <span class="message__addr">&lt;ana@lumen.example&gt;</span></div><div class="sec-status"><span class="sec-badge"><svg class="i"><use href="#i-lock"/></svg>Encrypted · OpenPGP</span><span class="sec-badge"><svg class="i"><use href="#i-badge-check"/></svg>Signature verified</span></div></div><span class="message__time">10:42</span></div></div>
+              <table class="key-table">
+                <thead><tr><th>Name &amp; email</th><th>ID</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="key-table__who"><b>Ana Ribeiro</b>ana@lumen.example</span></td><td class="key-table__id">5C21 08AA 91F3</td><td><span class="lozenge lozenge--success">Verified</span></td></tr>
+                  <tr><td><span class="key-table__who"><b>Paulo Henrique</b>paulo@example.org</span></td><td class="key-table__id">19FE 7A02 BB65</td><td><span class="lozenge lozenge--inprogress">Accepted</span> <span class="lozenge lozenge--new">Post-quantum</span></td></tr>
+                  <tr><td><span class="key-table__who"><b>Davi Santos</b>davi@studio.example</span></td><td class="key-table__id">E7D0 44B1 0C9A</td><td><span class="lozenge">Not yet accepted</span></td></tr>
+                </tbody>
+              </table>
+              <div class="compose compose--inline">
+                <div class="compose__fields"><div class="input input--line chip-input"><span class="input__prefix">To</span><span class="chip"><span class="avatar avatar--teal">PH<img class="avatar__img" alt="" src="/images/people/pessoa-2.webp"></span><span class="chip__name">Paulo Henrique</span><span class="chip__key"><svg class="i"><use href="#i-certificate"/></svg></span></span></div></div>
+                <div class="compose__security"><span class="btn btn--subtle btn--compact" aria-pressed="true"><svg class="i"><use href="#i-lock"/></svg>Encrypt</span><span class="btn btn--subtle btn--compact" aria-pressed="true"><svg class="i"><use href="#i-signature"/></svg>Sign</span><span class="compose__security-tech">S/MIME<span class="btn btn--link" style="margin-left:var(--space-075)">Switch</span></span></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="site-chapter" id="archives">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">Archives</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>Old backups, no account required.</h2>
+            <p class="site-statement">Open a Google Takeout, an Outlook <b>.pst</b>, or Thunderbird folders completely offline. <span>The original file is only read; the copy goes into your encrypted database.</span></p>
+            <ul class="site-list">
+              <li>Google Takeout, Outlook, Thunderbird, and Apple Mail</li>
+              <li><b>.eml</b> and Maildir from any email client</li>
+              <li>Folder and size preview before importing</li>
+              <li>Clear summary of imported, duplicate, and failed messages</li>
+            </ul>
+          </div>
+          <figure class="site-chapter__visual site-stage site-stage--center" aria-label="Summary of an email archive import">
+            <div class="modal site-import" aria-hidden="true">
+              <div class="modal__head"><h3 class="modal__title">2015 Mailbox is ready</h3></div>
+              <div class="modal__body"><dl class="import-summary"><div><dt>Imported</dt><dd>47,034</dd></div><div><dt>Duplicates</dt><dd>81</dd></div><div><dt>Failed</dt><dd>0</dd></div></dl></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="site-chapter" id="security">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">Privacy</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>Protected even from someone using your computer.</h2>
+            <p class="site-statement">With an EpistulaMail password, the database key is protected by Argon2id <span>and cleared from memory when Windows locks the screen or when the app locks after inactivity.</span></p>
+            <ul class="site-list">
+              <li>Automatic lock on inactivity and on Windows screen lock</li>
+              <li>Content-free diagnostic logs, verified in CI</li>
+              <li>Keys stay out of the UI layer</li>
+              <li><a href="https://github.com/elyosemite/epistulamail/blob/main/docs/arquitetura-e-ameacas.md">Public threat model</a></li>
+            </ul>
+            <div class="section-message site-note"><svg class="i"><use href="#i-image"/></svg><div><p class="section-message__title">External images blocked</p><p>Loading them would tell the sender when and where you opened this email.</p></div></div>
+          </div>
+          <figure class="site-chapter__visual site-stage site-stage--center" aria-label="EpistulaMail locked and asking for the password">
+            <div class="unlock__card" aria-hidden="true">
+              <span class="unlock__icon"><svg class="i"><use href="#i-lock"/></svg></span>
+              <h3 class="unlock__title">EpistulaMail is locked</h3>
+              <p class="unlock__text">Enter your EpistulaMail password to view your messages.</p>
+              <div class="unlock__form">
+                <div class="field"><span class="field__label">EpistulaMail password</span><div class="input input--password"><input type="password" value="secret-phrase" tabindex="-1" aria-hidden="true"></div></div>
+                <span class="btn btn--primary btn--block">Unlock</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="site-chapter" id="roadmap">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">The future</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>Built for the next ten years of email.</h2>
+            <p class="site-statement">EpistulaMail already plans for quantum computers. <span>Traffic encrypted today can be captured today and decrypted years from now.</span></p>
+            <ul class="site-list">
+              <li>Sign-in relay strictly for OAuth, with zero messages passing through it</li>
+              <li>Full-account backup in an encrypted, documented file format</li>
+              <li>Hybrid key exchange: X25519 combined with ML-KEM-768</li>
+              <li>Public threat model that states clearly what is still missing</li>
+            </ul>
+          </div>
+          <figure class="site-chapter__visual site-timeline" aria-label="Now, planned, and next on the EpistulaMail roadmap">
+            <ol class="timeline" aria-hidden="true">
+              <li class="timeline__item is-current"><span class="timeline__marker"></span><div class="timeline__content"><span class="timeline__date">Today</span><p class="timeline__title">Local, encrypted, offline</p><p class="timeline__body">Gmail and Outlook, OpenPGP and S/MIME, offline search.</p></div></li>
+              <li class="timeline__item is-upcoming"><span class="timeline__marker"></span><div class="timeline__content"><span class="timeline__date">Planned</span><p class="timeline__title">Sign-in server, and nothing else</p><p class="timeline__body">Strictly for OAuth with Google and Microsoft. No email ever passes through it.</p></div></li>
+              <li class="timeline__item is-upcoming"><span class="timeline__marker"></span><div class="timeline__content"><span class="timeline__date">Planned</span><p class="timeline__title">Backups you control</p><p class="timeline__body">An entire account inside an encrypted file, in a documented format.</p></div></li>
+              <li class="timeline__item is-upcoming"><span class="timeline__marker"></span><div class="timeline__content"><span class="timeline__date">Later</span><p class="timeline__title">Hybrid key exchange</p><p class="timeline__body">X25519 with ML-KEM-768 on the wire to your provider, ready for quantum computers.</p></div></li>
+            </ol>
+          </figure>
+        </div>
+      </article>
+
+      <article class="site-chapter" id="contribute">
+        <header class="site-chapter__head">
+          <p class="site-eyebrow">Open source</p>
+        </header>
+        <div class="site-chapter__grid">
+          <div class="site-chapter__body">
+            <h2>Security is proven, not promised.</h2>
+            <p class="site-statement">EpistulaMail is open source. <span>You can clone the repository, run the app on your machine, and send an improvement, bug report, or interface idea.</span></p>
+            <ul class="site-list">
+              <li><a href="https://github.com/elyosemite/epistulamail">Source code on GitHub</a></li>
+              <li><a href="https://github.com/elyosemite/epistulamail/issues">Issues</a> and <a href="https://github.com/elyosemite/epistulamail/pulls">pull requests</a></li>
+              <li><a href="https://docs.epistulamail.com/en/guia/contribuir/compilar/">How to build</a> and <a href="https://docs.epistulamail.com/en/guia/contribuir/design-system/">design system</a></li>
+            </ul>
+          </div>
+          <figure class="site-chapter__visual site-code">
+            <pre class="pem-box">git clone https://github.com/elyosemite/epistulamail.git
+cd epistulamail
+pnpm install
+./scripts/setup-build-tools.ps1
+pnpm tauri dev      # run in development
+pnpm tauri build    # build the installer</pre>
+          </figure>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- ================================================================== who is behind it -->
+  <section class="site-about" id="about" aria-labelledby="s-about">
+    <div class="site-container site-about__grid">
+      <div class="site-about__lead">
+        <p class="site-eyebrow">Who is behind EpistulaMail</p>
+        <h2 class="site-display site-about__title" id="s-about">One person. One email client.</h2>
+      </div>
+      <div class="site-about__copy">
+        <div class="site-about__person">
+          <span class="avatar avatar--lg avatar--purple">YM<img class="avatar__img" alt="Yuri Melo" src="/images/yuri-melo.jpg"></span>
+          <div><b>Yuri Melo</b><span class="site-about__role">Maintainer of EpistulaMail</span></div>
+        </div>
+        <p class="site-statement">EpistulaMail is built solely by me, Yuri Melo. <span>No company, no investors, and non-profit.</span></p>
+        <p>Ideas, bug reports, and contributions from the community help shape and build upcoming features. The project is open to anyone who wants to use it, test it, and take part.</p>
+        <a class="site-section-link" href="/blog/announcement">Read the announcement <svg class="i i--sm"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== final call to action -->
+  <section class="site-cta" id="download" aria-labelledby="s-download">
+    <p class="site-eyebrow">Your next email starts here</p>
+    <h2 class="site-display" id="s-download">Your emails, on <span class="site-accent">your</span> side.</h2>
+    <div class="site-cta__actions">
+      <div class="site-download" data-download><div class="btn-split"><a class="btn btn--primary" href="{{release.windows}}" data-download-main download><svg class="i"><use href="#i-download"/></svg>Download EpistulaMail</a><button class="btn btn--primary" type="button" aria-label="Choose your system" aria-haspopup="menu" aria-expanded="false" data-download-toggle><svg class="i"><use href="#i-chevron-down"/></svg></button></div><div class="menu site-download__menu" role="menu" aria-label="Choose your system" hidden data-download-menu><a class="menu-item" role="menuitem" href="{{release.windows}}" data-download-windows download><svg class="i"><use href="#i-download"/></svg><span class="menu-item__text">Windows 10 &amp; 11 (64-bit)</span></a><a class="menu-item" role="menuitem" href="{{release.linuxAppImage}}" data-download-linux-appimage download><svg class="i"><use href="#i-download"/></svg><span class="menu-item__text">Linux (AppImage)</span></a><a class="menu-item" role="menuitem" href="{{release.linuxDeb}}" data-download-linux-deb download><svg class="i"><use href="#i-download"/></svg><span class="menu-item__text">Linux (Debian/Ubuntu, .deb)</span></a></div></div>
+      <a class="btn btn--subtle site-btn-ghost" href="https://docs.epistulamail.com/en/">Read the docs</a>
+      <a class="btn btn--subtle site-btn-ghost" href="{{release.page}}">Release notes</a>
+    </div>
+    <p class="site-version">{{release.label}} · Windows 10 &amp; 11 and Linux, 64-bit. Packages are not code-signed yet: verify the SHA-256 published in the release notes before running.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-container">
+    <div class="site-footer__grid">
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="#features">Features</a></li><li><a href="#security">Security</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#download">Download</a></li><li><a href="#contribute">Contribute</a></li></ul>
+      </div>
+      <div>
+        <h4>Documentation</h4>
+        <ul><li><a href="https://docs.epistulamail.com/en/">Documentation</a></li><li><a href="https://docs.epistulamail.com/en/instalacao/">Installation</a></li><li><a href="https://docs.epistulamail.com/en/guia/contas/">Accounts &amp; providers</a></li><li><a href="https://docs.epistulamail.com/en/guia/busca/">Search</a></li><li><a href="https://docs.epistulamail.com/en/guia/privacidade/">Privacy</a></li></ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul><li><a href="https://github.com/elyosemite/epistulamail">Code on GitHub</a></li><li><a href="https://github.com/elyosemite/epistulamail/tree/main/design-system">Design system</a></li><li><a href="https://docs.epistulamail.com/en/guia/versoes/historico/">Releases</a></li><li><a href="https://github.com/elyosemite/epistulamail/issues">Issues</a></li></ul>
+      </div>
+      <div>
+        <h4>Security</h4>
+        <ul><li><a href="https://github.com/elyosemite/epistulamail/blob/main/docs/arquitetura-e-ameacas.md">Threat model</a></li><li><a href="https://github.com/elyosemite/epistulamail/security">Report an issue</a></li><li><a href="/google-account">Your Google account</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of use</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <a class="wordmark wordmark--sm" href="#top" style="text-decoration:none;color:var(--color-text)"><img class="site-logo" src="/images/logo/epistulamail-96.png" width="28" height="28" alt="">EpistulaMail</a>
+      <span>No cookies, no tracking, no third parties. Your messages stay on your computer.</span>
+    </div>
+  </div>
+</footer>
+<script src="/ascii.js" defer></script>
+<script src="/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sua conta Google · EpistulaMail</title>
+<meta name="description" content="Para que o EpistulaMail pede acesso à sua conta Google, o que ele faz com os dados e onde eles ficam.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://www.epistulamail.com/google-account">
+<link rel="alternate" hreflang="pt-BR" href="https://www.epistulamail.com/pt-br/conta-google">
+<link rel="alternate" hreflang="x-default" href="https://www.epistulamail.com/google-account">
+<link rel="icon" href="/images/logo/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="/images/logo/epistulamail-192.png" sizes="192x192">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/ds/tokens.css">
+<link rel="stylesheet" href="/ds/components.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- ds-icons -->
+<a class="btn btn--primary site-skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <div class="site-container site-header__inner">
+    <a class="wordmark wordmark--sm site-brand" href="/pt-br/#topo" aria-label="EpistulaMail, início">
+      <img class="site-logo" src="/images/logo/epistulamail-96.png" width="28" height="28" alt="">EpistulaMail
+    </a>
+    <div class="site-header__end">
+      <nav class="site-nav" aria-label="Seções">
+        <div class="site-nav__group">
+          <a class="site-nav__trigger" href="/pt-br/#recursos" aria-haspopup="true">Recursos <svg class="i i--sm"><use href="#i-chevron-down"/></svg></a>
+          <div class="site-nav__menu menu" role="menu" aria-label="Recursos">
+            <a class="menu-item" role="menuitem" href="/pt-br/blog">Blog</a>
+            <a class="menu-item" role="menuitem" href="/pt-br/#sobre">Quem está por trás</a>
+          </div>
+        </div>
+        <a href="/pt-br/#seguranca">Segurança</a>
+        <a href="/pt-br/#roadmap">Roadmap</a>
+        <a class="site-nav__docs" href="https://docs.epistulamail.com">Docs <svg class="i i--sm"><use href="#i-link"/></svg></a>
+      </nav>
+      <details class="site-lang" data-lang>
+        <summary class="btn btn--subtle lang-button" aria-label="Idioma" aria-haspopup="menu"><svg class="i"><use href="#i-globe"/></svg><span class="lang-button__code">PT-BR</span><svg class="i i--sm"><use href="#i-chevron-down"/></svg></summary>
+        <div class="menu site-lang__menu" role="menu" aria-label="Idioma">
+          <a class="menu-item" role="menuitemradio" aria-checked="false" href="/google-account" lang="en" hreflang="en"><span class="menu-item__text">English</span><span class="menu-item__meta">EN</span></a>
+          <a class="menu-item is-selected" role="menuitemradio" aria-checked="true" href="/pt-br/conta-google" lang="pt-BR" hreflang="pt-BR"><span class="menu-item__text">Português (Brasil)</span><span class="menu-item__meta">PT-BR</span></a>
+        </div>
+      </details>
+      <button class="btn btn--subtle btn--icon" id="site-theme" type="button" aria-label="Trocar o tema"><svg class="i"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <!-- ================================================================== dados da conta Google -->
+  <section class="site-section" aria-labelledby="s-google">
+    <div class="site-container site-google">
+      <div style="display:grid;gap:var(--space-200);align-content:start">
+        <p class="site-label">Transparência</p>
+        <h1 class="site-h2" id="s-google">Como o EpistulaMail usa a sua conta Google</h1>
+        <p class="site-statement">Você entra pela página do Google, no seu navegador, e escolhe dar acesso. <span>A sua senha nunca passa pelo app, e você pode cancelar o acesso quando quiser em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</span></p>
+      </div>
+      <div class="site-google__list">
+        <article>
+          <h3><svg class="i"><use href="#i-mail"/></svg>Ler, enviar e organizar os seus e-mails</h3>
+          <p>Permissão <code>https://mail.google.com/</code>, a única que dá acesso ao IMAP e ao SMTP do Gmail. O EpistulaMail a usa para baixar as mensagens que você lê e busca, enviar o que você escreve e mover, arquivar, marcar e excluir quando você pede ou quando uma regra sua manda.</p>
+        </article>
+        <article>
+          <h3><svg class="i"><use href="#i-user"/></svg>Saber qual é a sua conta</h3>
+          <p>Permissões <code>openid</code>, <code>email</code> e <code>profile</code>: o seu endereço, o seu nome e a foto do perfil, para mostrar a conta na coluna de contas.</p>
+        </article>
+        <article>
+          <h3><svg class="i"><use href="#i-hard-drive"/></svg>Tudo fica no seu computador</h3>
+          <p>As mensagens ficam num banco cifrado com AES-256 no seu computador. Nada vai para um servidor do EpistulaMail; os dados não são vendidos, compartilhados, usados para publicidade nem para treinar inteligência artificial.</p>
+        </article>
+        <p class="site-google__legal">O uso e a transferência das informações recebidas das APIs do Google seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado. Detalhes na <a href="/pt-br/privacidade">política de privacidade</a> e nos <a href="/pt-br/termos">termos de uso</a>.</p>
+        <p class="site-google__legal" lang="en">In English: EpistulaMail is a free, open-source desktop email client for Windows and Linux. It requests <code>https://mail.google.com/</code> to read, search, send and organize the user's Gmail over IMAP and SMTP, and <code>openid</code>, <code>email</code> and <code>profile</code> to show which account is connected. All data stays on the user's computer in an encrypted database and is never sent to an EpistulaMail server, sold or shared. EpistulaMail's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. <a href="/privacy">Privacy policy</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-container">
+    <div class="site-footer__grid">
+      <div>
+        <h4>Produto</h4>
+        <ul><li><a href="/pt-br/#recursos">Recursos</a></li><li><a href="/pt-br/#seguranca">Segurança</a></li><li><a href="/pt-br/#roadmap">Roadmap</a></li><li><a href="/pt-br/#comecar">Download</a></li><li><a href="/pt-br/#contribuir">Contribuir</a></li></ul>
+      </div>
+      <div>
+        <h4>Documentação</h4>
+        <ul><li><a href="https://docs.epistulamail.com">Documentação</a></li><li><a href="https://docs.epistulamail.com/instalacao/">Instalação</a></li><li><a href="https://docs.epistulamail.com/guia/contas/">Contas e provedores</a></li><li><a href="https://docs.epistulamail.com/guia/busca/">Busca</a></li><li><a href="https://docs.epistulamail.com/guia/privacidade/">Privacidade</a></li></ul>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul><li><a href="https://github.com/elyosemite/epistulamail">Código no GitHub</a></li><li><a href="https://github.com/elyosemite/epistulamail/tree/main/design-system">Design system</a></li><li><a href="https://docs.epistulamail.com/guia/versoes/historico/">Versões</a></li><li><a href="https://github.com/elyosemite/epistulamail/issues">Issues</a></li></ul>
+      </div>
+      <div>
+        <h4>Segurança</h4>
+        <ul><li><a href="https://github.com/elyosemite/epistulamail/blob/main/docs/arquitetura-e-ameacas.md">Modelo de ameaças</a></li><li><a href="https://github.com/elyosemite/epistulamail/security">Relatar um problema</a></li><li><a href="/pt-br/conta-google">Sua conta Google</a></li><li><a href="/pt-br/privacidade">Política de privacidade</a></li><li><a href="/pt-br/termos">Termos de uso</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <a class="wordmark wordmark--sm" href="/pt-br/#topo" style="text-decoration:none;color:var(--color-text)"><img class="site-logo" src="/images/logo/epistulamail-96.png" width="28" height="28" alt="">EpistulaMail</a>
+      <span>Sem cookies, sem rastreamento, nada de terceiros. As mensagens ficam no seu computador.</span>
+    </div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
